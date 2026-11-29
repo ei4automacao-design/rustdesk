@@ -2536,6 +2536,11 @@ pub fn load_custom_client() {
             .write()
             .unwrap()
             .insert("theme".to_owned(), "dark".to_owned());
+        // sem instalacao: app avulso tipo QuickSupport (esconde a faixa "Instalar")
+        config::HARD_SETTINGS
+            .write()
+            .unwrap()
+            .insert("disable-installation".to_owned(), "Y".to_owned());
     }
     // ===== fim EI4 =====
     #[cfg(debug_assertions)]
