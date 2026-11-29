@@ -2516,6 +2516,23 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    // ===== EI4: marca e servidor próprios =====
+    {
+        use hbb_common::config;
+        *config::APP_NAME.write().unwrap() = "SuporteRemotoEI4".to_owned();
+        {
+            let mut ov = config::OVERWRITE_SETTINGS.write().unwrap();
+            ov.insert("custom-rendezvous-server".to_owned(), "suporte.zelocastelo.com.br".to_owned());
+            ov.insert("relay-server".to_owned(), "suporte.zelocastelo.com.br".to_owned());
+            ov.insert("key".to_owned(), "jLBnpEdBMFgRzm932CGUAC5Lm6LHPU07t8GNvJraeFk=".to_owned());
+        }
+        // só recebe conexões: mostra ID e senha, sem campo para conectar em outros PCs
+        config::HARD_SETTINGS
+            .write()
+            .unwrap()
+            .insert("conn-type".to_owned(), "incoming".to_owned());
+    }
+    // ===== fim EI4 =====
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
