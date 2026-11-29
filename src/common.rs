@@ -2531,6 +2531,11 @@ pub fn load_custom_client() {
             .write()
             .unwrap()
             .insert("conn-type".to_owned(), "incoming".to_owned());
+        // tema escuro fixo (fundo preto, igual ao modulo antigo da EI4)
+        config::OVERWRITE_LOCAL_SETTINGS
+            .write()
+            .unwrap()
+            .insert("theme".to_owned(), "dark".to_owned());
     }
     // ===== fim EI4 =====
     #[cfg(debug_assertions)]
