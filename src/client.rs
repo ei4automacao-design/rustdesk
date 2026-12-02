@@ -859,7 +859,9 @@ impl Client {
         };
 
         let switch_code = interface.get_switch_code();
-        let legacy_secure = !key.is_empty() && (!token.is_empty() || !switch_code.is_empty());
+        // EI4: o hbbs open source nao faz troca de chaves; so proteger quando houver token (Pro),
+        // como na 1.4.x, senao "Trocar de lado" falha com "Failed to secure tcp: deadline has elapsed".
+        let legacy_secure = !key.is_empty() && !token.is_empty();
         let carries_offer = webrtc_offerer.as_ref().and_then(|g| g.stream()).is_some();
         // Counted from before the key exchange, so the exchange spends the UDP NAT test's own
         // wait rather than replacing it: the test runs beside both.
@@ -1807,7 +1809,7 @@ impl Client {
                 .await
                 .with_context(|| "Failed to connect to rendezvous server")?;
 
-            if !key.is_empty() && (!token.is_empty() || !switch_code.is_empty()) {
+            if !key.is_empty() && !token.is_empty() {
                 secure_tcp(&mut socket, key).await?;
             }
 
